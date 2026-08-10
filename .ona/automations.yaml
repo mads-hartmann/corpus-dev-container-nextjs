@@ -1,0 +1,31 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install the Node.js dependencies from the lockfile.
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Build the Next.js application for production.
+    command: npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  next-dev:
+    name: Next.js dev server
+    description: Run the Next.js development server.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --dont-wait --admission creator_only --name "Next.js dev server"
+        npm run dev -- --hostname 0.0.0.0
+      ready: curl -fsS http://localhost:3000
