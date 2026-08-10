@@ -1,0 +1,31 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    description: Install the locked npm dependencies.
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Create the optimized Next.js production build.
+    command: npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - install-dependencies
+
+services:
+  nextjs-dev-server:
+    name: Next.js dev server
+    description: Run the Next.js development server on port 3000.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        gitpod environment port open 3000 --admission creator_only --name "Next.js dev server" --protocol http
+        npm run dev -- --hostname 0.0.0.0
+      ready: curl -sf http://localhost:3000
