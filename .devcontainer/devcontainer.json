@@ -1,0 +1,6 @@
+{
+  "name": "Next.js",
+  "build": {
+    "dockerfile": "Dockerfile"
+  }
+}
