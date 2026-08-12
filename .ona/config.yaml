@@ -1,0 +1,27 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+  build:
+    name: Build
+    command: npm run build
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
+
+services:
+  next-dev:
+    name: Next.js development server
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name next-dev
+        npm run dev -- --hostname 0.0.0.0
+      ready: curl -fsS http://localhost:3000 >/dev/null
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
