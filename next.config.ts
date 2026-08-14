@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
+const exposedHost = process.env.ONA_EXPOSED_HOST;
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: exposedHost ? [exposedHost] : [],
 };
 
 export default nextConfig;
